@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f9f9f9;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #333;
+            color: #fff;
+            padding: 10px;
+        }
+
+        .chat_room,
+        .searched_friend {
+            margin: 20px auto;
+            padding: 15px;
+            max-width: 500px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        #chatBox {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            background: #fafafa;
+        }
+
+        .chat_input {
+            display: flex;
+            gap: 5px;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include("./sidebar.ejs") %>
+
+        <div class="header">
+            <h2>Hello, <span id="user"></span></h2>
+            <button id="logout">Logout</button>
+        </div>
+
+        <!-- Chat Room -->
+        <div class="chat_room" style="display:none">
+            <div id="chatBox"></div>
+            <div class="chat_input">
+                <input type="text" id="message" placeholder="Write your message">
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+
+        <!-- Search Friend -->
+        <div class="searched_friend" style="display:none">
+            <h3 id="searched_friend"></h3>
+            <button id="add_friend" style="display:none">Add Friend</button>
+            <button id="chat_friend" style="display:none">Chat</button>
+        </div>
+
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="../public/JS/client.js"></script>
+        <script src="../public/JS/sidebar.js" defer></script>
+</body>
+
+</html>
